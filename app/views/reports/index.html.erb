@@ -1,0 +1,84 @@
+<div class="content">
+  <% content_for :page_title, "Reportes" %>
+  
+  <div style="margin-bottom: 30px;">
+    <h1 style="font-size: 32px; font-weight: 700; color: #1a202c; margin-bottom: 10px;">Reportes de Asistencia</h1>
+    <p style="color: #718096; font-size: 14px;">Genera reportes detallados de asistencia por curso o estudiante</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+    
+    <!-- Reporte por Curso -->
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 30px;">
+      <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+          <svg fill="white" width="24" height="24" viewBox="0 0 20 20"><path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+        </div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 700; color: #1a202c; margin: 0;">Reporte por Curso</h3>
+          <p style="color: #718096; font-size: 14px; margin: 5px 0 0 0;">Estadísticas de asistencia de todos los estudiantes de un curso</p>
+        </div>
+      </div>
+      
+      <form action="<%= course_reports_path %>" method="get" style="margin-top: 20px;">
+        <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Selecciona un Curso</label>
+        <select name="course_id" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: white; margin-bottom: 15px;" required>
+          <option value="">-- Selecciona un curso --</option>
+          <% @courses.each do |course| %>
+            <option value="<%= course.id %>"><%= "#{course.name} (#{course.code})" %></option>
+          <% end %>
+        </select>
+        <button type="submit" style="width: 100%; background: #3182ce; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">Generar Reporte</button>
+      </form>
+    </div>
+
+    <!-- Reporte por Estudiante -->
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 30px;">
+      <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+          <svg fill="white" width="24" height="24" viewBox="0 0 20 20"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"></path></svg>
+        </div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 700; color: #1a202c; margin: 0;">Reporte por Estudiante</h3>
+          <p style="color: #718096; font-size: 14px; margin: 5px 0 0 0;">Historial completo de asistencia de un estudiante</p>
+        </div>
+      </div>
+      
+      <form action="<%= student_reports_path %>" method="get" style="margin-top: 20px;">
+        <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Selecciona un Estudiante</label>
+        <select name="student_id" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: white; margin-bottom: 15px;" required>
+          <option value="">-- Selecciona un estudiante --</option>
+          <% @students.each do |student| %>
+            <option value="<%= student.id %>"><%= student.name %></option>
+          <% end %>
+        </select>
+        <button type="submit" style="width: 100%; background: #38a169; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">Generar Reporte</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Estadísticas Generales -->
+  <% if @courses.any? || @students.any? %>
+    <div style="margin-top: 40px;">
+      <h2 style="font-size: 24px; font-weight: 700; color: #1a202c; margin-bottom: 20px;">Estadísticas Generales</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; text-align: center;">
+          <div style="font-size: 32px; font-weight: 700; color: #3182ce; margin-bottom: 5px;"><%= @courses.count %></div>
+          <div style="color: #718096; font-size: 14px;">Cursos</div>
+        </div>
+        
+        <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; text-align: center;">
+          <div style="font-size: 32px; font-weight: 700; color: #38a169; margin-bottom: 5px;"><%= @students.count %></div>
+          <div style="color: #718096; font-size: 14px;">Estudiantes</div>
+        </div>
+        
+        <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; text-align: center;">
+          <div style="font-size: 32px; font-weight: 700; color: #ed8936; margin-bottom: 5px;"><%= Attendance.count %></div>
+          <div style="color: #718096; font-size: 14px;">Registros de Asistencia</div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

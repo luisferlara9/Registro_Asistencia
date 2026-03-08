@@ -1,0 +1,130 @@
+<div class="content">
+  <% content_for :page_title, "Reporte de Curso" %>
+  
+  <div style="margin-bottom: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 style="font-size: 32px; font-weight: 700; color: #1a202c; margin-bottom: 10px;">Reporte de Curso</h1>
+        <p style="color: #718096; font-size: 14px;"><%= @course.name %> (<%= @course.code %>)</p>
+      </div>
+      <%= link_to "← Volver a Reportes", reports_path, style: "color: #3182ce; text-decoration: none; font-weight: 600; padding: 10px 20px; border: 1px solid #3182ce; border-radius: 6px;" %>
+    </div>
+  </div>
+
+  <!-- Estadísticas del Curso -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; text-align: center;">
+      <div style="font-size: 32px; font-weight: 700; color: #3182ce; margin-bottom: 5px;"><%= @total_students %></div>
+      <div style="color: #718096; font-size: 14px;">Estudiantes Matriculados</div>
+    </div>
+    
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; text-align: center;">
+      <div style="font-size: 32px; font-weight: 700; color: #38a169; margin-bottom: 5px;"><%= @total_sessions %></div>
+      <div style="color: #718096; font-size: 14px;">Sesiones Registradas</div>
+    </div>
+    
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; text-align: center;">
+      <div style="font-size: 32px; font-weight: 700; color: #48bb78; margin-bottom: 5px;"><%= @present_count %></div>
+      <div style="color: #718096; font-size: 14px;">Asistencias Presentes</div>
+    </div>
+    
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; text-align: center;">
+      <div style="font-size: 32px; font-weight: 700; color: #f56565; margin-bottom: 5px;"><%= @absent_count %></div>
+      <div style="color: #718096; font-size: 14px;">Ausencias</div>
+    </div>
+  </div>
+
+  <!-- Gráfico de Estados -->
+  <% if @total_sessions > 0 %>
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 30px; margin-bottom: 30px;">
+      <h3 style="font-size: 20px; font-weight: 700; color: #1a202c; margin-bottom: 20px;">Distribución de Estados</h3>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 150px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 16px; height: 16px; background: #48bb78; border-radius: 2px;"></div>
+            <span style="color: #2d3748; font-weight: 600;">Presente</span>
+          </div>
+          <div style="font-size: 24px; font-weight: 700; color: #48bb78;"><%= @present_count %></div>
+          <div style="color: #718096; font-size: 12px;"><%= ((@present_count.to_f / @total_sessions) * 100).round(1) %>%</div>
+        </div>
+        
+        <div style="flex: 1; min-width: 150px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 16px; height: 16px; background: #f56565; border-radius: 2px;"></div>
+            <span style="color: #2d3748; font-weight: 600;">Ausente</span>
+          </div>
+          <div style="font-size: 24px; font-weight: 700; color: #f56565;"><%= @absent_count %></div>
+          <div style="color: #718096; font-size: 12px;"><%= ((@absent_count.to_f / @total_sessions) * 100).round(1) %>%</div>
+        </div>
+        
+        <div style="flex: 1; min-width: 150px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 16px; height: 16px; background: #ed8936; border-radius: 2px;"></div>
+            <span style="color: #2d3748; font-weight: 600;">Tarde</span>
+          </div>
+          <div style="font-size: 24px; font-weight: 700; color: #ed8936;"><%= @late_count %></div>
+          <div style="color: #718096; font-size: 12px;"><%= ((@late_count.to_f / @total_sessions) * 100).round(1) %>%</div>
+        </div>
+        
+        <div style="flex: 1; min-width: 150px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 16px; height: 16px; background: #4299e1; border-radius: 2px;"></div>
+            <span style="color: #2d3748; font-weight: 600;">Justificado</span>
+          </div>
+          <div style="font-size: 24px; font-weight: 700; color: #4299e1;"><%= @justified_count %></div>
+          <div style="color: #718096; font-size: 12px;"><%= ((@justified_count.to_f / @total_sessions) * 100).round(1) %>%</div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Tabla de Asistencias -->
+  <% if @attendances.any? %>
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden;">
+      <div style="padding: 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="font-size: 20px; font-weight: 700; color: #1a202c; margin: 0;">Historial de Asistencias</h3>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: #f7fafc; border-bottom: 2px solid #e2e8f0;">
+              <th style="text-align: left; padding: 15px 20px; color: #2d3748; font-size: 12px; font-weight: 700; text-transform: uppercase;">Fecha</th>
+              <th style="text-align: left; padding: 15px 20px; color: #2d3748; font-size: 12px; font-weight: 700; text-transform: uppercase;">Estudiante</th>
+              <th style="text-align: left; padding: 15px 20px; color: #2d3748; font-size: 12px; font-weight: 700; text-transform: uppercase;">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @attendances.each do |attendance| %>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 15px 20px; color: #2d3748;">
+                  <strong><%= attendance.date.strftime("%d/%m/%Y") %></strong>
+                </td>
+                <td style="padding: 15px 20px; color: #4a5568;">
+                  <%= attendance.student.name %>
+                </td>
+                <td style="padding: 15px 20px;">
+                  <% if attendance.status == "present" %>
+                    <span style="background: #c6f6d5; color: #22543d; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;">Presente</span>
+                  <% elsif attendance.status == "absent" %>
+                    <span style="background: #fed7d7; color: #742a2a; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;">Ausente</span>
+                  <% elsif attendance.status == "late" %>
+                    <span style="background: #feebc8; color: #7c2d12; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;">Tarde</span>
+                  <% elsif attendance.status == "justified" %>
+                    <span style="background: #bee3f8; color: #2c5282; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;">Justificado</span>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% else %>
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 60px 30px; text-align: center;">
+      <svg style="width: 60px; height: 60px; margin: 0 auto 20px; opacity: 0.5;" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"></path><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 1 1 0 000 2H4v10a2 2 0 002 2h8a2 2 0 002-2V5h2a1 1 0 100-2 2 2 0 00-2 2v10a4 4 0 01-4 4H8a4 4 0 01-4-4V5z" clip-rule="evenodd"></path></svg>
+      <p style="color: #718096; font-size: 16px; margin-bottom: 20px;">No hay registros de asistencia para este curso</p>
+      <%= link_to "Registrar Asistencia", new_attendance_path, class: "btn", style: "background: #3182ce; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; display: inline-block; font-weight: 600;" %>
+    </div>
+  <% end %>
+</div>

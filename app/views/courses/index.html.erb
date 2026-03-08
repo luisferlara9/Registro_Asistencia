@@ -1,0 +1,93 @@
+<% content_for(:page_title, "Cursos") %>
+
+<style>
+  .header-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+  .header-title { font-size: 28px; font-weight: bold; color: #1a1a1a; }
+  .btn-new { background: #0066cc; color: white; padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; transition: background 0.2s; }
+  .btn-new:hover { background: #004a99; }
+  
+  .card { background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow: hidden; }
+  .card-header { padding: 20px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px; }
+  .card-header h2 { font-size: 16px; font-weight: 600; color: #1a1a1a; margin: 0; }
+  
+  .table-container { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: #f9fafb; border-bottom: 1px solid #eee; }
+  th { padding: 15px; text-align: left; font-size: 12px; font-weight: 600; color: #666; text-transform: uppercase; }
+  td { padding: 15px; border-bottom: 1px solid #eee; font-size: 14px; }
+  tbody tr:hover { background: #f9fafb; }
+  
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; background: #fed7aa; color: #92400e; }
+  
+  .action-links { display: flex; gap: 15px; }
+  .action-links a { text-decoration: none; font-size: 13px; font-weight: 600; transition: color 0.2s; }
+  .link-view { color: #0066cc; }
+  .link-view:hover { color: #004a99; }
+  .link-edit { color: #6d28d9; }
+  .link-edit:hover { color: #520dc2; }
+  .link-delete { color: #dc2626; }
+  .link-delete:hover { color: #991b1b; }
+  
+  .empty-state { padding: 60px 20px; text-align: center; }
+  .empty-icon { font-size: 48px; margin-bottom: 20px; }
+  .empty-title { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+  .empty-text { color: #666; font-size: 14px; margin-bottom: 20px; }
+  .empty-btn { background: #0066cc; color: white; padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+  .empty-btn:hover { background: #004a99; }
+</style>
+
+<div class="header-section">
+  <h1 class="header-title">Gestión de Cursos</h1>
+  <%= link_to "Nuevo Curso", new_course_path, class: "btn-new" %>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span>📚</span>
+    <h2>Total: <%= @courses.count %> cursos</h2>
+  </div>
+
+  <% if @courses.any? %>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Código</th>
+            <th>Estudiantes</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @courses.each do |course| %>
+            <tr>
+              <td>
+                <strong><%= course.name %></strong>
+              </td>
+              <td>
+                <span class="badge"><%= course.code %></span>
+              </td>
+              <td>
+                <strong><%= course.students.count %></strong> estudiantes
+              </td>
+              <td>
+                <div class="action-links">
+                  <%= link_to "Ver", course, class: "link-view" %>
+                  <%= link_to "Editar", edit_course_path(course), class: "link-edit" %>
+                  <%= link_to "Eliminar", course, method: :delete, data: { confirm: '¿Estás seguro?' }, class: "link-delete" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <div class="empty-icon">📚</div>
+      <h3 class="empty-title">No hay cursos aún</h3>
+      <p class="empty-text">Comienza agregando tu primer curso</p>
+      <%= link_to "Agregar Curso", new_course_path, class: "empty-btn" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,72 @@
+<div class="content">
+  <% content_for :page_title, "Asistencia" %>
+  
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div>
+      <h1 style="font-size: 32px; font-weight: 700; color: #1a202c; margin-bottom: 10px;">Asistencia</h1>
+      <p style="color: #718096; font-size: 14px;">Gestión de asistencias de estudiantes</p>
+    </div>
+    <%= link_to "Registrar Asistencia", new_attendance_path, class: "btn", style: "background: #3182ce; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; display: inline-block; font-weight: 600; cursor: pointer;" %>
+  </div>
+
+  <% if @attendances.any? %>
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden;">
+      <div style="padding: 20px; border-bottom: 1px solid #e2e8f0;">
+        <p style="color: #4a5568; font-size: 14px; margin: 0;">
+          💾 Total: <strong><%= @attendances.count %></strong> registros de asistencia
+        </p>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: #f7fafc; border-bottom: 2px solid #e2e8f0;">
+              <th style="text-align: left; padding: 15px 20px; color: #2d3748; font-size: 12px; font-weight: 700; text-transform: uppercase;">Fecha</th>
+              <th style="text-align: left; padding: 15px 20px; color: #2d3748; font-size: 12px; font-weight: 700; text-transform: uppercase;">Estudiante</th>
+              <th style="text-align: left; padding: 15px 20px; color: #2d3748; font-size: 12px; font-weight: 700; text-transform: uppercase;">Curso</th>
+              <th style="text-align: left; padding: 15px 20px; color: #2d3748; font-size: 12px; font-weight: 700; text-transform: uppercase;">Estado</th>
+              <th style="text-align: left; padding: 15px 20px; color: #2d3748; font-size: 12px; font-weight: 700; text-transform: uppercase;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @attendances.each do |attendance| %>
+              <tr style="border-bottom: 1px solid #e2e8f0; transition: background 0.2s;">
+                <td style="padding: 15px 20px; color: #2d3748;">
+                  <strong><%= attendance.date.strftime("%d/%m/%Y") %></strong>
+                </td>
+                <td style="padding: 15px 20px; color: #4a5568;">
+                  <%= attendance.student.name %>
+                </td>
+                <td style="padding: 15px 20px; color: #4a5568;">
+                  <%= attendance.course.name %>
+                </td>
+                <td style="padding: 15px 20px;">
+                  <% if attendance.status == "present" %>
+                    <span style="background: #c6f6d5; color: #22543d; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; display: inline-block;">Presente</span>
+                  <% elsif attendance.status == "absent" %>
+                    <span style="background: #fed7d7; color: #742a2a; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; display: inline-block;">Ausente</span>
+                  <% elsif attendance.status == "late" %>
+                    <span style="background: #feebc8; color: #7c2d12; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; display: inline-block;">Tarde</span>
+                  <% elsif attendance.status == "justified" %>
+                    <span style="background: #bee3f8; color: #2c5282; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; display: inline-block;">Justificado</span>
+                  <% end %>
+                </td>
+                <td style="padding: 15px 20px;">
+                  <%= link_to "Ver", attendance_path(attendance), style: "color: #3182ce; text-decoration: none; font-weight: 600; margin-right: 10px;" %>
+                  <%= link_to "Editar", edit_attendance_path(attendance), style: "color: #ed8936; text-decoration: none; font-weight: 600; margin-right: 10px;" %>
+                  <%= link_to "Eliminar", attendance_path(attendance), method: :delete, data: { confirm: "¿Estás seguro?" }, style: "color: #f56565; text-decoration: none; font-weight: 600;" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% else %>
+    <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 60px 30px; text-align: center;">
+      <svg style="width: 60px; height: 60px; margin: 0 auto 20px; opacity: 0.5;" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"></path><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 1 1 0 000 2H4v10a2 2 0 002 2h8a2 2 0 002-2V5h2a1 1 0 100-2 2 2 0 00-2 2v10a4 4 0 01-4 4H8a4 4 0 01-4-4V5z" clip-rule="evenodd"></path></svg>
+      <p style="color: #718096; font-size: 16px; margin-bottom: 20px;">No hay registros de asistencia aún</p>
+      <%= link_to "Registrar Primera Asistencia", new_attendance_path, class: "btn", style: "background: #3182ce; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; display: inline-block; font-weight: 600; cursor: pointer;" %>
+    </div>
+  <% end %>
+</div>

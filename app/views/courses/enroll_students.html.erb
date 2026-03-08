@@ -1,0 +1,74 @@
+<% content_for(:page_title, "Inscribir Estudiantes - #{@course.name}") %>
+
+<style>
+  .enroll-container { max-width: 800px; margin: 0 auto; }
+  .enroll-card { background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 40px; }
+  .enroll-title { font-size: 24px; font-weight: bold; color: #1a1a1a; margin-bottom: 30px; }
+  
+  .course-info { background: #f9fafb; border-radius: 6px; padding: 20px; margin-bottom: 30px; }
+  .course-name { font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 5px; }
+  .course-code { color: #666; }
+  
+  .students-section { margin-bottom: 30px; }
+  .section-title { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 15px; }
+  
+  .students-grid { display: grid; gap: 10px; max-height: 400px; overflow-y: auto; border: 1px solid #eee; border-radius: 6px; padding: 15px; }
+  .student-item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #eee; border-radius: 6px; background: white; }
+  .student-checkbox { width: 18px; height: 18px; }
+  .student-avatar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+  .student-info { flex: 1; }
+  .student-name { font-weight: 500; color: #1a1a1a; }
+  .student-email { font-size: 12px; color: #666; margin-top: 2px; }
+  
+  .form-actions { display: flex; gap: 15px; padding-top: 20px; margin-top: 20px; border-top: 1px solid #eee; }
+  .btn-submit { flex: 1; background: #22c55e; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-submit:hover { background: #16a34a; }
+  .btn-cancel { flex: 1; background: #e5e7eb; color: #333; padding: 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; transition: background 0.2s; }
+  .btn-cancel:hover { background: #d1d5db; }
+  
+  .no-students { text-align: center; padding: 40px; color: #666; }
+  .no-students-icon { font-size: 48px; margin-bottom: 15px; }
+</style>
+
+<div class="enroll-container">
+  <div class="enroll-card">
+    <h1 class="enroll-title">Inscribir Estudiantes</h1>
+    
+    <div class="course-info">
+      <div class="course-name"><%= @course.name %></div>
+      <div class="course-code">Código: <%= @course.code %></div>
+    </div>
+
+    <%= form_with url: enroll_course_path(@course), method: :post, local: true do |form| %>
+      <div class="students-section">
+        <div class="section-title">Seleccionar estudiantes para inscribir:</div>
+        
+        <% if @available_students.any? %>
+          <div class="students-grid">
+            <% @available_students.each do |student| %>
+              <div class="student-item">
+                <input type="checkbox" name="student_ids[]" value="<%= student.id %>" class="student-checkbox" id="student_<%= student.id %>">
+                <img src="https://ui-avatars.com/api/?name=<%= CGI.escape(student.name) %>&background=0D8ABC&color=fff" class="student-avatar">
+                <div class="student-info">
+                  <div class="student-name"><%= student.name %></div>
+                  <div class="student-email"><%= student.email %></div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="no-students">
+            <div class="no-students-icon">👥</div>
+            <p>No hay estudiantes disponibles para inscribir en este curso.</p>
+            <p>Todos los estudiantes ya están inscritos.</p>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="form-actions">
+        <%= form.submit "Inscribir Estudiantes Seleccionados", class: "btn-submit", disabled: @available_students.empty? %>
+        <%= link_to "Cancelar", @course, class: "btn-cancel" %>
+      </div>
+    <% end %>
+  </div>
+</div>

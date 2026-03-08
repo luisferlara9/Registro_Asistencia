@@ -1,0 +1,121 @@
+<div class="content">
+  <% content_for :page_title, "Registrar Asistencia" %>
+  
+  <div style="margin-bottom: 30px;">
+    <h1 style="font-size: 32px; font-weight: 700; color: #1a202c; margin-bottom: 10px;">Registrar Asistencia</h1>
+    <p style="color: #718096; font-size: 14px;">Registra la asistencia de estudiantes para una clase</p>
+  </div>
+
+  <form action="<%= attendances_path %>" method="post" style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 30px; max-width: 600px;">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+    <!-- Seleccionar Curso -->
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Selecciona un Curso</label>
+      <select id="course_select" name="attendance[course_id]" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: white;" required>
+        <option value="">-- Selecciona un curso --</option>
+        <% Course.all.each do |course| %>
+          <option value="<%= course.id %>"><%= "#{course.name} (#{course.code})" %></option>
+        <% end %>
+      </select>
+    </div>
+
+    <!-- Contenedor de estudiantes -->
+    <div id="students_container" style="margin-bottom: 20px; display: none;">
+      <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 12px; font-size: 14px;">Selecciona Estudiantes</label>
+      <div id="students_list" style="border: 1px solid #cbd5e0; border-radius: 6px; padding: 15px; background: #f7fafc;"></div>
+    </div>
+
+    <!-- Fecha -->
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Fecha</label>
+      <input type="date" name="attendance[date]" value="<%= Date.today.to_s %>" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px;" required>
+    </div>
+
+    <!-- Estado -->
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Estado</label>
+      <select name="attendance[status]" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: white;" required>
+        <option value="present">Presente</option>
+        <option value="absent">Ausente</option>
+        <option value="late">Tarde</option>
+        <option value="justified">Justificado</option>
+      </select>
+    </div>
+
+    <!-- Botones -->
+    <div style="display: flex; gap: 10px;">
+      <button type="submit" style="background: #3182ce; color: white; padding: 10px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">Registrar Asistencia</button>
+      <%= link_to "Cancelar", attendances_path, style: "color: #718096; text-decoration: none; padding: 10px 20px; border: 1px solid #cbd5e0; border-radius: 6px; display: inline-block; font-weight: 600; transition: all 0.2s;" %>
+    </div>
+  </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const courseSelect = document.getElementById('course_select');
+      const studentsContainer = document.getElementById('students_container');
+      const studentsList = document.getElementById('students_list');
+      
+      console.log('DOM Loaded - courseSelect:', courseSelect);
+      console.log('DOM Loaded - studentsContainer:', studentsContainer);
+      console.log('DOM Loaded - studentsList:', studentsList);
+      
+      if (!courseSelect || !studentsContainer || !studentsList) {
+        console.error('Required DOM elements not found');
+        return;
+      }
+      
+      courseSelect.addEventListener('change', function() {
+        const courseId = this.value;
+        console.log('Course selected:', courseId);
+        
+        if (!courseId) {
+          studentsContainer.style.display = 'none';
+          return;
+        }
+        
+        const url = `/attendances/students/${courseId}`;
+        console.log('Fetching from:', url);
+        
+        // Hacer petición AJAX para obtener estudiantes del curso
+        fetch(url, {
+          method: 'GET',
+          headers: {
+            'Accept': 'application/json'
+          }
+        })
+        .then(response => {
+          console.log('Response status:', response.status);
+          if (!response.ok) {
+            throw new Error('HTTP error, status: ' + response.status);
+          }
+          return response.json();
+        })
+        .then(students => {
+          console.log('Students received:', students);
+          if (students.length === 0) {
+            studentsList.innerHTML = '<p style="color: #e53e3e; margin: 0; text-align: center;">Este curso no tiene estudiantes matriculados</p>';
+          } else {
+            let html = '<div style="display: flex; flex-wrap: wrap; gap: 10px;">';
+            students.forEach(student => {
+              html += `
+                <label style="display: flex; align-items: center; gap: 8px; background: white; padding: 10px 14px; border-radius: 4px; border: 1px solid #cbd5e0; cursor: pointer; transition: all 0.2s;">
+                  <input type="checkbox" name="attendance[student_ids][]" value="${student.id}" style="margin: 0; cursor: pointer;">
+                  <span style="color: #2d3748; font-size: 14px;">${student.name}</span>
+                </label>
+              `;
+            });
+            html += '</div>';
+            studentsList.innerHTML = html;
+          }
+          studentsContainer.style.display = 'block';
+        })
+        .catch(error => {
+          console.error('Error fetching students:', error);
+          studentsList.innerHTML = '<p style="color: #e53e3e; margin: 0; text-align: center;">Error al cargar estudiantes: ' + error.message + '</p>';
+          studentsContainer.style.display = 'block';
+        });
+      });
+    });
+  </script>
+</div>

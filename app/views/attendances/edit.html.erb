@@ -1,0 +1,51 @@
+<div class="content">
+  <% content_for :page_title, "Editar Asistencia" %>
+  
+  <div style="margin-bottom: 30px;">
+    <h1 style="font-size: 32px; font-weight: 700; color: #1a202c; margin-bottom: 10px;">Editar Asistencia</h1>
+    <p style="color: #718096; font-size: 14px;">Actualiza la información del registro de asistencia</p>
+  </div>
+
+  <form action="<%= attendance_path(@attendance) %>" method="post" style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 30px; max-width: 600px;">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <%= hidden_field_tag :_method, "patch" %>
+
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Estudiante</label>
+      <select name="attendance[student_id]" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: white;" required>
+        <% Student.all.each do |student| %>
+          <option value="<%= student.id %>" <%= "selected" if @attendance.student_id == student.id %>><%= student.name %></option>
+        <% end %>
+      </select>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Curso</label>
+      <select name="attendance[course_id]" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: white;" required>
+        <% Course.all.each do |course| %>
+          <option value="<%= course.id %>" <%= "selected" if @attendance.course_id == course.id %>><%= "#{course.name} (#{course.code})" %></option>
+        <% end %>
+      </select>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Fecha</label>
+      <input type="date" name="attendance[date]" value="<%= @attendance.date.to_s %>" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px;" required>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Estado</label>
+      <select name="attendance[status]" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: white;" required>
+        <option value="present" <%= "selected" if @attendance.status == "present" %>>Presente</option>
+        <option value="absent" <%= "selected" if @attendance.status == "absent" %>>Ausente</option>
+        <option value="late" <%= "selected" if @attendance.status == "late" %>>Tarde</option>
+        <option value="justified" <%= "selected" if @attendance.status == "justified" %>>Justificado</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <button type="submit" style="background: #3182ce; color: white; padding: 10px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">Actualizar Asistencia</button>
+      <%= link_to "Cancelar", attendance_path(@attendance), style: "color: #718096; text-decoration: none; padding: 10px 20px; border: 1px solid #cbd5e0; border-radius: 6px; display: inline-block; font-weight: 600;" %>
+    </div>
+  </form>
+</div>

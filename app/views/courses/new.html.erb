@@ -1,0 +1,61 @@
+<% content_for(:page_title, "Nuevo Curso") %>
+
+<style>
+  .form-container { max-width: 600px; margin: 0 auto; }
+  .form-card { background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 40px; }
+  .form-title { font-size: 24px; font-weight: bold; color: #1a1a1a; margin-bottom: 30px; }
+  
+  .form-group { margin-bottom: 25px; }
+  .form-label { display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 8px; }
+  .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; font-family: inherit; transition: border-color 0.2s; box-sizing: border-box; }
+  .form-control:focus { outline: none; border-color: #0066cc; box-shadow: 0 0 0 3px rgba(0,102,204,0.1); }
+  
+  .error-box { background: #fee2e2; border: 1px solid #fecaca; border-radius: 6px; padding: 15px; margin-bottom: 25px; }
+  .error-title { color: #991b1b; font-weight: bold; margin-bottom: 10px; }
+  .error-list { margin: 0; padding-left: 20px; }
+  .error-list li { color: #7f1d1d; font-size: 14px; margin-bottom: 5px; }
+  
+  .form-actions { display: flex; gap: 15px; padding-top: 20px; margin-top: 20px; }
+  .btn-submit { flex: 1; background: #0066cc; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-submit:hover { background: #004a99; }
+  .btn-cancel { flex: 1; background: #e5e7eb; color: #333; padding: 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; transition: background 0.2s; }
+  .btn-cancel:hover { background: #d1d5db; }
+</style>
+
+<div class="form-container">
+  <div class="form-card">
+    <h1 class="form-title">Agregar Nuevo Curso</h1>
+
+    <% if @course.errors.any? %>
+      <div class="error-box">
+        <div class="error-title">
+          <%= pluralize(@course.errors.count, "error") %> encontrado:
+        </div>
+        <ul class="error-list">
+          <% @course.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with(model: @course, local: true) do |form| %>
+      <div>
+        <div class="form-group">
+          <%= form.label :name, "Nombre del Curso" %>
+          <%= form.text_field :name, class: "form-control", placeholder: "Ej: Matemáticas I" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :code, "Código del Curso" %>
+          <%= form.text_field :code, class: "form-control", placeholder: "Ej: MATH-101" %>
+        </div>
+
+        <div class="form-actions">
+          <%= form.submit "Guardar Curso", class: "btn-submit" %>
+          <%= link_to "Cancelar", courses_path, class: "btn-cancel" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

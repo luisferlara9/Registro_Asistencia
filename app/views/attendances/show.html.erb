@@ -1,0 +1,43 @@
+<div class="content">
+  <% content_for :page_title, "Detalle de Asistencia" %>
+  
+  <div style="margin-bottom: 30px;">
+    <h1 style="font-size: 32px; font-weight: 700; color: #1a202c; margin-bottom: 10px;">Detalle de Asistencia</h1>
+    <p style="color: #718096; font-size: 14px;">Información del registro de asistencia</p>
+  </div>
+
+  <div style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 30px; max-width: 600px;">
+    <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+      <p style="color: #718096; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 5px;">Fecha</p>
+      <p style="color: #2d3748; font-size: 18px; font-weight: 600;"><%= @attendance.date.strftime("%d de %B de %Y") %></p>
+    </div>
+
+    <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+      <p style="color: #718096; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 5px;">Estudiante</p>
+      <p style="color: #2d3748; font-size: 18px; font-weight: 600;"><%= @attendance.student.name %></p>
+    </div>
+
+    <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+      <p style="color: #718096; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 5px;">Curso</p>
+      <p style="color: #2d3748; font-size: 18px; font-weight: 600;"><%= @attendance.course.name %></p>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <p style="color: #718096; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 5px;">Estado</p>
+      <% if @attendance.status == "present" %>
+        <span style="background: #c6f6d5; color: #22543d; padding: 6px 14px; border-radius: 4px; font-size: 14px; font-weight: 600; display: inline-block;">Presente</span>
+      <% elsif @attendance.status == "absent" %>
+        <span style="background: #fed7d7; color: #742a2a; padding: 6px 14px; border-radius: 4px; font-size: 14px; font-weight: 600; display: inline-block;">Ausente</span>
+      <% elsif @attendance.status == "late" %>
+        <span style="background: #feebc8; color: #7c2d12; padding: 6px 14px; border-radius: 4px; font-size: 14px; font-weight: 600; display: inline-block;">Tarde</span>
+      <% elsif @attendance.status == "justified" %>
+        <span style="background: #bee3f8; color: #2c5282; padding: 6px 14px; border-radius: 4px; font-size: 14px; font-weight: 600; display: inline-block;">Justificado</span>
+      <% end %>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 30px;">
+      <%= link_to "Editar", edit_attendance_path(@attendance), style: "background: #ed8936; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; cursor: pointer; display: inline-block;" %>
+      <%= link_to "Volver", attendances_path, style: "color: #718096; text-decoration: none; padding: 10px 20px; border: 1px solid #cbd5e0; border-radius: 6px; display: inline-block; font-weight: 600;" %>
+    </div>
+  </div>
+</div>
